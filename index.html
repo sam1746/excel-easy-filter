@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16834b"><meta name="description" content="Filter Excel files privately on your device.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>Excel Easy Filter</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="brandmark">EF</div><div><h1>Excel Easy Filter</h1><p>Filter your Excel file in a few simple steps.</p></div><button id="installBtn" class="install hidden">Install app</button></header>
+<main>
+<section class="card"><div class="step">1</div><div class="section-head"><div><h2>Choose Excel file</h2><p>Your file stays on this device. It is not uploaded.</p></div></div>
+<label class="filepick" for="fileInput"><span class="fileicon">＋</span><span><b>Choose Excel file</b><small>Supports .xlsx and .xls</small></span></label><input id="fileInput" type="file" accept=".xlsx,.xls,.xlsm,.xlsb">
+<div id="fileInfo" class="file-info">No file selected</div>
+<div id="sheetWrap" class="field hidden"><label for="sheetSelect">Worksheet</label><select id="sheetSelect"></select></div>
+</section>
+<section class="card"><div class="step">2</div><div class="section-head"><div><h2>Add filters</h2><p>Select a column, condition and value.</p></div></div>
+<div id="filters" class="filters"><p class="muted">Choose an Excel file first to add filters.</p></div>
+<button id="addFilter" class="secondary" disabled>＋ Add another filter</button>
+<div class="logic"><span>Match</span><label><input type="radio" name="logic" value="AND" checked> All conditions (AND)</label><label><input type="radio" name="logic" value="OR"> Any condition (OR)</label></div>
+<div class="actions"><button id="applyBtn" class="primary" disabled>Apply filters</button><button id="clearBtn" class="secondary" disabled>Clear filters</button></div>
+<div id="status" class="status">Ready when you are.</div>
+</section>
+<section class="card"><div class="step">3</div><div class="section-head"><div><h2>Preview results</h2><p id="previewMeta">Your filtered rows will appear here.</p></div></div>
+<div class="table-wrap"><table id="preview"><thead></thead><tbody><tr><td class="empty">No preview yet</td></tr></tbody></table></div>
+<div class="download-actions"><button id="downloadBtn" class="primary" disabled>↓ Download filtered Excel</button><button id="settingsBtn" class="secondary" disabled>↓ Download filter settings</button></div>
+<p class="privacy">🔒 Private by design — files are processed in your browser.</p>
+</section>
+<footer>Excel Easy Filter · Works on phone, tablet and computer</footer>
+</main>
+<template id="filterTemplate"><div class="filter-row"><div class="field"><label>Column</label><select class="col"></select></div><div class="field"><label>Condition</label><select class="op"><option>Contains</option><option>Does not contain</option><option>Equals</option><option>Does not equal</option><option>Starts with</option><option>Ends with</option><option>Greater than</option><option>Less than</option><option>Greater than or equal</option><option>Less than or equal</option><option>Between</option><option>Is empty</option><option>Is not empty</option></select></div><div class="field value1"><label>Value</label><input class="val" type="text" placeholder="Enter value"></div><div class="field value2 hidden"><label>Second value</label><input class="val2" type="text" placeholder="To"></div><button class="remove" type="button" aria-label="Remove filter">×</button></div></template>
+</body></html>
